@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GRE数学练习</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>GRE 数学练习</h1>
+      <div class="stats-bar" id="statsBar">
+        <span>累计做题: <strong id="totalCount">0</strong> 题</span>
+        <span>正确率: <strong id="accuracy">0%</strong></span>
+      </div>
+    </header>
+
+    <main>
+      <section id="startScreen" class="screen active">
+        <h2>选择练习模式</h2>
+        <div class="mode-buttons">
+          <button class="btn btn-primary" id="startNormal">随机练习 (10题)</button>
+          <button class="btn btn-secondary" id="startWrong">只练错题</button>
+          <button class="btn btn-outline" id="viewHistory">历史成绩</button>
+          <button class="btn btn-outline" id="clearData">清除数据</button>
+        </div>
+        <div class="empty-wrong" id="emptyWrongHint" style="display:none;">
+          📝 暂无错题记录，先完成普通练习吧！
+        </div>
+        <div class="category-info">
+          <h3>题库分类</h3>
+          <ul>
+            <li>整数性质 (Arithmetic) - 13题</li>
+            <li>代数 (Algebra) - 12题</li>
+            <li>几何 (Geometry) - 13题</li>
+            <li>数据分析 (Data Analysis) - 12题</li>
+            <li>总计 50 道典型题</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="quizScreen" class="screen">
+        <div class="progress-bar">
+          <span>第 <strong id="currentNum">1</strong> / <strong id="totalNum">10</strong> 题</span>
+          <span class="timer">本题用时: <strong id="questionTime">0</strong> 秒</span>
+        </div>
+        <div class="category-tag" id="categoryTag"></div>
+        <div class="question" id="questionText"></div>
+        <div class="options" id="optionsContainer"></div>
+        <div class="result-feedback" id="feedback"></div>
+        <div class="quiz-nav">
+          <button class="btn" id="nextBtn" style="display:none;">下一题</button>
+        </div>
+      </section>
+
+      <section id="reportScreen" class="screen">
+        <h2>练习报告</h2>
+        <div class="report-summary">
+          <div class="report-card">
+            <div class="score">
+            <div class="score-value" id="totalScore">0</div>
+            <div class="report-label">总得分</div>
+          </div>
+          <div class="report-card">
+            <div class="report-value" id="totalTime">0秒</div>
+            <div class="report-label">总用时</div>
+          </div>
+          <div class="report-card">
+            <div class="report-value" id="avgTime">0秒</div>
+            <div class="report-label">平均用时</div>
+          </div>
+        </div>
+
+        <div class="category-breakdown">
+          <h3>分类正确率</h3>
+          <div id="categoryBreakdown"></div>
+        </div>
+
+        <div class="wrong-questions">
+          <h3>错题列表</h3>
+          <div id="wrongList"></div>
+        </div>
+
+        <div class="report-actions">
+          <button class="btn btn-primary" id="newQuiz">再来一组</button>
+          <button class="btn btn-secondary" id="reviewWrong">只练错题</button>
+          <button class="btn btn-outline" id="backHome">返回首页</button>
+        </div>
+      </section>
+
+      <section id="historyScreen" class="screen">
+        <h2>历史成绩</h2>
+        <div id="historyList"></div>
+        <div class="report-actions">
+          <button class="btn btn-outline" id="backFromHistory">返回</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
